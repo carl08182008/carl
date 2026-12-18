@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CARL POS | Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+
+    <img class="bg" src="image.png" alt="CARL POS Logo">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <div>
+                <h2>CARL POS</h2>
+                <small>Management System</small>
+            </div>
+        </div>
+
+        <p class="nav-label">MENU</p>
+
+        <nav>
+            <button class="nav-btn active" data-page="dashboard">
+                ◫ Dashboard
+            </button>
+            <button class="nav-btn" data-page="pos">
+                ▣ Point of Sale
+            </button>
+            <button class="nav-btn" data-page="inventory">
+                ▤ Inventory
+            </button>
+            <button class="nav-btn" data-page="transactions">
+                ◷ Transactions
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user">
+                <div class="avatar">CA</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>System Manager</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2 id="pageTitle">Dashboard</h2>
+                <p id="pageSubtitle">Welcome back! Here's your business overview.</p>
+            </div>
+
+            <div class="top-right">
+                <span id="currentDate"></span>
+                <div class="status">
+                    <span></span> System Online
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="dashboard">
+
+            <div class="welcome">
+                <div>
+                    <h2>Welcome to CARL POS!</h2>
+                    <p>Manage your business operations in one place.</p>
+                </div>
+                <button onclick="showPage('pos')">Start Selling →</button>
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">₱</div>
+                    <div>
+                        <p>Total Revenue</p>
+                        <h2 id="dashRevenue">₱0.00</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">▣</div>
+                    <div>
+                        <p>Total Orders</p>
+                        <h2 id="dashOrders">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">▤</div>
+                    <div>
+                        <p>Total Products</p>
+                        <h2 id="dashProducts">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">!</div>
+                    <div>
+                        <p>Low Stock Items</p>
+                        <h2 id="dashLowStock">0</h2>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3>Recent Transactions</h3>
+                    <button class="text-btn" onclick="showPage('transactions')">
+                        View All →
+                    </button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Date</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentTransactions"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- POINT OF SALE -->
+        <section class="page" id="pos">
+
+            <div class="pos-layout">
+
+                <div class="product-area">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Products</h2>
+                            <p>Select products to add to your cart.</p>
+                        </div>
+                    </div>
+
+                    <input
+                        type="search"
+                        id="productSearch"
+                        placeholder="⌕  Search products..."
+                    >
+
+                    <div class="categories" id="categories"></div>
+
+                    <div class="product-grid" id="productGrid"></div>
+
+                </div>
+
+                <!-- CART -->
+                <div class="cart-panel">
+
+                    <div class="cart-heading">
+                        <div>
+                            <h2>Current Order</h2>
+                            <p id="cartCount">0 items</p>
+                        </div>
+                        <button class="clear-btn" onclick="clearCart()">
+                            Clear
+                        </button>
+                    </div>
+
+                    <div id="cartItems" class="cart-items">
+                        <div class="empty-cart">
+                            <div>🛒</div>
+                            <h3>Your cart is empty</h3>
+                            <p>Add products to start an order.</p>
+                        </div>
+                    </div>
+
+                    <div class="cart-bottom">
+
+                        <div class="totals">
+                            <div class="grand-total">
+                                <span>Total Payment</span>
+                                <h2 id="total">₱0.00</h2>
+                            </div>
+                        </div>
+
+                        <label for="cash">Cash Received</label>
+                        <input
+                            type="number"
+                            id="cash"
+                            placeholder="Enter amount..."
+                            min="0"
+                            step="0.01"
+                        >
+
+                        <div class="change-row">
+                            <span>Change</span>
+                            <strong id="change">₱0.00</strong>
+                        </div>
+
+                        <button class="checkout-btn" onclick="checkout()">
+                            Complete Payment →
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- INVENTORY -->
+        <section class="page" id="inventory">
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Product Inventory</h3>
+                        <p>Manage your products, prices, and stocks.</p>
+                    </div>
+                    <button class="primary-btn" onclick="openProductForm()">
+                        + Add Product
+                    </button>
+                </div>
+
+                <div id="productForm" class="product-form hidden">
+
+                    <h3 id="formTitle">Add New Product</h3>
+
+                    <div class="form-grid">
+                        <input id="newName" placeholder="Product name">
+                        <input id="newPrice" type="number" min="0.01" step="0.01" placeholder="Price">
+                        <input id="newStock" type="number" min="0" step="1" placeholder="Stock quantity">
+                        <input id="newIcon" maxlength="4" placeholder="Emoji / pic (e.g. 🍣)">
+
+                        <select id="newCategory">
+                            <option value="Sushi">Sushi</option>
+                            <option value="Rice">Rice</option>
+                            <option value="Noodles">Noodles</option>
+                            <option value="Sides">Sides</option>
+                            <option value="Sweets">Sweets</option>
+                            <option value="Drinks">Drinks</option>
+                        </select>
+                    </div>
+
+                    <div class="image-upload">
+                        <div id="imagePreview" class="image-preview"></div>
+
+                        <div class="image-upload-info">
+                            <strong>Product Photo</strong>
+                            <small>Upload a picture of your product (JPG / PNG).</small>
+
+                            <div class="image-upload-buttons">
+                                <label for="newImage" class="secondary-btn upload-btn">
+                                    📷 Choose Photo
+                                </label>
+                                <input type="file" id="newImage" accept="image/*" hidden>
+
+                                <button
+                                    type="button"
+                                    id="removeImage"
+                                    class="secondary-btn hidden"
+                                    onclick="removeImage()">
+                                    Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="primary-btn" onclick="saveProduct()">Save Product</button>
+                        <button class="secondary-btn" onclick="closeProductForm()">Cancel</button>
+                    </div>
+
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTable"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TRANSACTIONS -->
+        <section class="page" id="transactions">
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Transaction History</h3>
+                        <p>Review your previous sales.</p>
+                    </div>
+
+                    <button class="secondary-btn" onclick="exportTransactions()">
+                        Export CSV ↓
+                    </button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Date</th>
+                                <th>Products</th>
+                                <th>Subtotal</th>
+                                <th>Total</th>
+                                <th>Cash</th>
+                                <th>Change</th>
+                                <th>Receipt</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- RECEIPT MODAL -->
+<div class="modal hidden" id="receiptModal">
+    <div class="receipt-box">
+        <div id="receiptContent"></div>
+
+        <div class="receipt-actions">
+            <button class="primary-btn" onclick="printReceipt()">
+                Print Receipt
+            </button>
+            <button class="secondary-btn" onclick="closeReceipt()">
+                Close
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="menu-images.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
